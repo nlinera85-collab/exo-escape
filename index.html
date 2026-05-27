@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXO ESCAPE • Organizaciones Exponenciales</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .amber-glow { text-shadow: 0 0 15px #fbbf24; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200 min-h-screen">
+
+  <div id="app" class="max-w-4xl mx-auto p-6">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center mb-8 border-b border-amber-500/30 pb-4">
+      <h1 class="text-4xl font-bold tracking-widest amber-glow">EXO ESCAPE</h1>
+      <div class="text-amber-400 text-sm mono">Organizaciones Exponenciales</div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen">
+      <div class="flex justify-between items-center mb-6">
+        <div class="text-xl">Pregunta <span id="question-number" class="text-amber-400">1</span>/8</div>
+        <div id="timer" class="text-2xl mono font-bold text-amber-400">00:00</div>
+      </div>
+
+      <div id="question" class="text-2xl font-medium mb-8 leading-relaxed"></div>
+
+      <div id="options" class="grid gap-4"></div>
+
+      <div class="mt-8 flex justify-between items-center">
+        <button onclick="prevQuestion()" class="px-6 py-3 bg-zinc-800 hover:bg-zinc-700 rounded-lg">Anterior</button>
+        <button onclick="nextQuestion()" id="next-btn" class="px-8 py-3 bg-amber-500 hover:bg-amber-600 text-black font-bold rounded-lg hidden">Siguiente</button>
+      </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result-screen" class="hidden text-center">
+      <h2 class="text-5xl font-bold mb-4 amber-glow">¡ESCAPE COMPLETADO!</h2>
+      <div class="text-6xl mb-2" id="score">0/8</div>
+      <div class="text-2xl mono mb-8" id="time">Tiempo: 00:00</div>
+      <p id="message" class="text-xl mb-10"></p>
+      <button onclick="restartGame()" class="px-10 py-4 bg-amber-500 hover:bg-amber-600 text-black font-bold rounded-xl text-lg">Jugar de nuevo</button>
+      <button onclick="goToGlossary()" class="block mx-auto mt-6 text-amber-400 hover:text-amber-300 underline">Ir al Glosario Interactivo →</button>
+    </div>
+
+    <!-- GLOSSARY SCREEN -->
+    <div id="glossary-screen" class="hidden">
+      <div class="mb-6">
+        <input type="text" id="search" placeholder="Buscar término..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-6 py-4 text-lg focus:outline-none focus:border-amber-500">
+      </div>
+
+      <div class="flex gap-2 mb-6 flex-wrap">
+        <button onclick="filterCategory('all')" class="filter-btn active px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">Todos</button>
+        <button onclick="filterCategory('SCALE')" class="filter-btn px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">SCALE</button>
+        <button onclick="filterCategory('IDEAS')" class="filter-btn px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">IDEAS</button>
+        <button onclick="filterCategory('metodologia')" class="filter-btn px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">Metodología</button>
+        <button onclick="filterCategory('general')" class="filter-btn px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">General</button>
+      </div>
+
+      <div id="glossary-list" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+    // === DATA ===
+    const questions = [
+      { q: "¿Qué significa PTM?", a: ["Propósito de Transformación Masiva", "Plan Técnico Mensual", "Proyecto de Tecnología Moderna"], correct: 0 },
+      { q: "¿Qué representa el acrónimo SCALE?", a: ["Staff on Demand, Community, Algorithms, Leveraged Assets, Engagement", "Strategy, Culture, Automation, Leadership, Execution"], correct: 0 },
+      { q: "Waze vs Navteq es un ejemplo de:", a: ["Uso de Activos Externos y Crowdsourcing", "Inversión en hardware físico"], correct: 0 },
+      { q: "¿Qué significa el acrónimo IDEAS?", a: ["Interfaces, Dashboards, Experimentation, Autonomy, Social Technologies", "Innovation, Data, Execution, Automation, Scale"], correct: 0 },
+      { q: "El ejemplo de Kaggle demuestra:", a: ["Staff on Demand", "Leveraged Assets"], correct: 0 },
+      { q: "Un PTM debe ser:", a: ["Masivo, Transformador y con Propósito", "Específico y medible en 6 meses"], correct: 0 },
+      { q: "Holacracy es un ejemplo de:", a: ["Autonomía", "Algoritmos"], correct: 0 },
+      { q: "La principal recomendación del libro es:", a: ["Pensar en grande y usar tecnologías exponenciales", "Mantener estructuras jerárquicas tradicionales"], correct: 0 }
+    ];
+
+    const glossary = [
+      { term: "PTM", cat: "general", def: "Propósito de Transformación Masiva. Una declaración inspiradora y ambiciosa que une a la organización.", example: "Google: 'Organizar la información del mundo'" },
+      { term: "SCALE", cat: "SCALE", def: "Atributos externos: Staff on Demand, Community & Crowd, Algorithms, Leveraged Assets, Engagement.", example: "Waze usó Community & Crowd para los datos de tráfico" },
+      { term: "Staff on Demand", cat: "SCALE", def: "Empleados a demanda. Contratar talento externo según necesidad (Kaggle, Upwork).", example: "Allstate mejoró sus algoritmos gracias a una competencia en Kaggle" },
+      { term: "IDEAS", cat: "IDEAS", def: "Atributos internos: Interfaces, Dashboards, Experimentation, Autonomy, Social Technologies.", example: "OKRs + Experimentación (Lean Startup)" },
+      { term: "Experimentación", cat: "IDEAS", def: "Metodología Lean Startup: fallar rápido, iterar y validar hipótesis.", example: "Apple probó prototipos de tiendas físicas" },
+      { term: "Autonomía", cat: "IDEAS", def: "Equipos autoorganizados con autoridad descentralizada (Holacracy, Valve).", example: "Valve permite a sus empleados elegir proyectos" }
+    ];
+
+    // === GAME LOGIC ===
+    let currentQuestion = 0;
+    let score = 0;
+    let timerInterval;
+    let seconds = 0;
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        seconds++;
+        const min = Math.floor(seconds / 60).toString().padStart(2, '0');
+        const sec = (seconds % 60).toString().padStart(2, '0');
+        document.getElementById('timer').textContent = `${min}:${sec}`;
+      }, 1000);
+    }
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById('question-number').textContent = currentQuestion + 1;
+      document.getElementById('question').textContent = q.q;
+
+      const optionsDiv = document.getElementById('options');
+      optionsDiv.innerHTML = '';
+
+      q.a.forEach((answer, i) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left p-6 rounded-2xl border border-zinc-700 hover:border-amber-500 hover:bg-zinc-900 transition-all text-lg";
+        btn.textContent = answer;
+        btn.onclick = () => selectAnswer(i);
+        optionsDiv.appendChild(btn);
+      });
+
+      document.getElementById('next-btn').classList.add('hidden');
+    }
+
+    function selectAnswer(selected) {
+      const correct = questions[currentQuestion].correct;
+      if (selected === correct) score++;
+
+      document.querySelectorAll('#options button').forEach((btn, i) => {
+        if (i === correct) btn.classList.add('border-green-500', 'bg-green-950');
+        else if (i === selected) btn.classList.add('border-red-500', 'bg-red-950');
+        btn.onclick = null;
+      });
+
+      document.getElementById('next-btn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+      } else {
+        endGame();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+      }
+    }
+
+    function endGame() {
+      clearInterval(timerInterval);
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+
+      document.getElementById('score').textContent = `${score}/${questions.length}`;
+      document.getElementById('time').textContent = `Tiempo: ${document.getElementById('timer').textContent}`;
+
+      const message = document.getElementById('message');
+      if (score >= 7) message.textContent = "¡Eres un verdadero ExO Leader! 🚀";
+      else if (score >= 5) message.textContent = "¡Buen trabajo! Sigue profundizando.";
+      else message.textContent = "¡Sigue estudiando el libro! El futuro es exponencial.";
+    }
+
+    function restartGame() {
+      currentQuestion = 0;
+      score = 0;
+      seconds = 0;
+      document.getElementById('game-screen').classList.remove('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      startTimer();
+      loadQuestion();
+    }
+
+    // === GLOSSARY ===
+    function renderGlossary(filtered) {
+      const container = document.getElementById('glossary-list');
+      container.innerHTML = '';
+
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = "bg-zinc-900 border border-zinc-700 rounded-2xl p-6 hover:border-amber-500 transition-all cursor-pointer";
+        div.innerHTML = `
+          <div class="flex justify-between">
+            <span class="text-2xl font-bold text-amber-400">${item.term}</span>
+            <span class="text-xs uppercase tracking-widest bg-zinc-800 px-3 py-1 rounded-full">${item.cat}</span>
+          </div>
+          <p class="mt-4 text-zinc-300">${item.def}</p>
+          <p class="mt-3 text-amber-300 text-sm italic">"${item.example}"</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function filterCategory(cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active', 'bg-amber-500', 'text-black'));
+      event.target.classList.add('active', 'bg-amber-500', 'text-black');
+
+      const filtered = cat === 'all' ? glossary : glossary.filter(g => g.cat === cat);
+      renderGlossary(filtered);
+    }
+
+    function goToGlossary() {
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('glossary-screen').classList.remove('hidden');
+      renderGlossary(glossary);
+    }
+
+    // Search
+    document.getElementById('search').addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      const filtered = glossary.filter(g => 
+        g.term.toLowerCase().includes(term) || 
+        g.def.toLowerCase().includes(term)
+      );
+      renderGlossary(filtered);
+    });
+
+    // Start the app
+    window.onload = () => {
+      startTimer();
+      loadQuestion();
+    };
+  </script>
+</body>
+</html>
