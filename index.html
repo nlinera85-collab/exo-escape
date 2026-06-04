@@ -1,230 +1,868 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EXO ESCAPE • Organizaciones Exponenciales</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .amber-glow { text-shadow: 0 0 15px #fbbf24; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minuta de Reunión Operativa - Grupo L</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+
+        /* Corporative Palette Grupo L (Conceptual Executive) */
+        :root {
+            --corp-blue: #0A2540;
+            --corp-blue-light: #1E3A8A;
+            --corp-green: #00D287;
+            --text-main: #334155;
+            --bg-slide: #ffffff;
+        }
+
+        .slide {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-slide);
+            padding: 4rem 6rem;
+            box-sizing: border-box;
+            position: relative;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Slide Headers */
+        .slide-header {
+            border-bottom: 3px solid var(--corp-green);
+            padding-bottom: 1rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        h1.slide-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--corp-blue);
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .section-tag {
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--corp-blue-light);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Highlight Elements */
+        .trigger-question {
+            background: linear-gradient(135deg, var(--corp-blue), var(--corp-blue-light));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 6px solid var(--corp-green);
+            font-size: 1.25rem;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .key-message {
+            background-color: #F0FDF4;
+            color: #166534;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 6px solid #22C55E;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Lists */
+        ul.executive-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        ul.executive-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.25rem;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        ul.executive-list li::before {
+            content: '■';
+            position: absolute;
+            left: 0;
+            color: var(--corp-green);
+            font-size: 1rem;
+            top: 0.2rem;
+        }
+
+        /* Navigation */
+        .controls {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 50;
+        }
+
+        button.nav-btn {
+            background-color: var(--corp-blue);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+        }
+
+        button.nav-btn:hover { background-color: var(--corp-blue-light); }
+        
+        .slide-counter {
+            position: fixed;
+            bottom: 2.5rem;
+            left: 2rem;
+            color: #94A3B8;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .logo-placeholder {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--corp-blue);
+            letter-spacing: -1px;
+        }
+
+        /* Timeline / Roadmaps */
+        .timeline { border-left: 4px solid #E2E8F0; margin-left: 1rem; padding-left: 2rem; }
+        .timeline-item { position: relative; margin-bottom: 2rem; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -2.65rem; top: 0.25rem;
+            width: 1rem; height: 1rem; border-radius: 50%; background: var(--corp-blue); border: 4px solid white;
+        }
+
+        /* Matrix */
+        .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; background: #E2E8F0; border: 2px solid #E2E8F0;}
+        .matrix-cell { background: white; padding: 1.5rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100%;}
+    </style>
 </head>
-<body class="bg-zinc-950 text-zinc-200 min-h-screen">
+<body>
 
-  <div id="app" class="max-w-4xl mx-auto p-6">
-
-    <!-- HEADER -->
-    <div class="flex justify-between items-center mb-8 border-b border-amber-500/30 pb-4">
-      <h1 class="text-4xl font-bold tracking-widest amber-glow">EXO ESCAPE</h1>
-      <div class="text-amber-400 text-sm mono">Organizaciones Exponenciales</div>
+    <!-- SLIDE 1: Portada -->
+    <div class="slide active" id="slide-1">
+        <div class="flex-1 flex flex-col justify-center items-center text-center">
+            <div class="logo-placeholder mb-12 text-4xl">GRUPO<span style="color: var(--corp-green)">L</span></div>
+            <h2 class="text-2xl font-bold tracking-widest text-gray-500 uppercase mb-4">Dirección Operativa</h2>
+            <h1 class="text-6xl font-extrabold text-[#0A2540] mb-8 leading-tight">OPERACIONES<br>Minuta de Reunión</h1>
+            <div class="w-24 h-1 bg-[#00D287] mx-auto mb-8"></div>
+            <p class="text-xl font-medium text-gray-600" id="current-date"></p>
+        </div>
     </div>
 
-    <!-- GAME SCREEN -->
-    <div id="game-screen">
-      <div class="flex justify-between items-center mb-6">
-        <div class="text-xl">Pregunta <span id="question-number" class="text-amber-400">1</span>/8</div>
-        <div id="timer" class="text-2xl mono font-bold text-amber-400">00:00</div>
-      </div>
-
-      <div id="question" class="text-2xl font-medium mb-8 leading-relaxed"></div>
-
-      <div id="options" class="grid gap-4"></div>
-
-      <div class="mt-8 flex justify-between items-center">
-        <button onclick="prevQuestion()" class="px-6 py-3 bg-zinc-800 hover:bg-zinc-700 rounded-lg">Anterior</button>
-        <button onclick="nextQuestion()" id="next-btn" class="px-8 py-3 bg-amber-500 hover:bg-amber-600 text-black font-bold rounded-lg hidden">Siguiente</button>
-      </div>
+    <!-- SLIDE 2: Temario -->
+    <div class="slide" id="slide-2">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag">Agenda</div>
+                <h1 class="slide-title">Temario Ejecutivo</h1>
+            </div>
+            <div class="logo-placeholder">GRUPO<span style="color: var(--corp-green)">L</span></div>
+        </div>
+        <div class="flex-1 grid grid-cols-3 gap-6 items-center content-center">
+            <div class="bg-gray-50 p-6 rounded-lg border-t-4 border-[#0A2540] shadow-sm text-center">
+                <i class="fas fa-chart-line text-4xl text-[#00D287] mb-4"></i>
+                <h3 class="text-xl font-bold text-[#0A2540]">Foco Negocio</h3>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-lg border-t-4 border-[#0A2540] shadow-sm text-center">
+                <i class="fas fa-handshake text-4xl text-[#00D287] mb-4"></i>
+                <h3 class="text-xl font-bold text-[#0A2540]">Foco Cliente</h3>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-lg border-t-4 border-[#0A2540] shadow-sm text-center">
+                <i class="fas fa-users text-4xl text-[#00D287] mb-4"></i>
+                <h3 class="text-xl font-bold text-[#0A2540]">Foco Equipo</h3>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-lg border-t-4 border-[#0A2540] shadow-sm text-center">
+                <i class="fas fa-door-open text-4xl text-[#00D287] mb-4"></i>
+                <h3 class="text-xl font-bold text-[#0A2540]">Aperturas</h3>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-lg border-t-4 border-[#0A2540] shadow-sm text-center">
+                <i class="fas fa-star text-4xl text-[#00D287] mb-4"></i>
+                <h3 class="text-xl font-bold text-[#0A2540]">Customer Experience</h3>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-lg border-t-4 border-[#0A2540] shadow-sm text-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-2 py-1">URGENTE</div>
+                <i class="fas fa-fire text-4xl text-red-500 mb-4"></i>
+                <h3 class="text-xl font-bold text-[#0A2540]">Burning Issues</h3>
+            </div>
+        </div>
     </div>
 
-    <!-- RESULT SCREEN -->
-    <div id="result-screen" class="hidden text-center">
-      <h2 class="text-5xl font-bold mb-4 amber-glow">¡ESCAPE COMPLETADO!</h2>
-      <div class="text-6xl mb-2" id="score">0/8</div>
-      <div class="text-2xl mono mb-8" id="time">Tiempo: 00:00</div>
-      <p id="message" class="text-xl mb-10"></p>
-      <button onclick="restartGame()" class="px-10 py-4 bg-amber-500 hover:bg-amber-600 text-black font-bold rounded-xl text-lg">Jugar de nuevo</button>
-      <button onclick="goToGlossary()" class="block mx-auto mt-6 text-amber-400 hover:text-amber-300 underline">Ir al Glosario Interactivo →</button>
+    <!-- SLIDE 3: Ageing -->
+    <div class="slide" id="slide-3">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag">Negocio</div>
+                <h1 class="slide-title">Situación Financiera de Clientes</h1>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col justify-between">
+            <div class="grid grid-cols-2 gap-12 mt-4">
+                <div>
+                    <ul class="executive-list">
+                        <li><strong>Deuda vencida:</strong> Alerta en plazos > 60 días.</li>
+                        <li><strong>Deuda a vencer:</strong> Proyección Q3 requiere seguimiento.</li>
+                        <li><strong>Principales riesgos:</strong> Clientes de industria automotriz.</li>
+                        <li><strong>Prioridades:</strong> Top 5 cuentas concentran 80% del desvío.</li>
+                    </ul>
+                </div>
+                <!-- Dashboard Visual Placeholder -->
+                <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+                    <h4 class="font-bold text-gray-500 mb-4 uppercase text-sm">Ageing Profile (Mockup)</h4>
+                    <div class="flex items-end gap-4 h-48 border-b-2 border-gray-300 pb-2">
+                        <div class="w-1/4 bg-green-400 h-full rounded-t"></div>
+                        <div class="w-1/4 bg-yellow-400 h-3/4 rounded-t"></div>
+                        <div class="w-1/4 bg-orange-400 h-1/2 rounded-t"></div>
+                        <div class="w-1/4 bg-red-500 h-1/4 rounded-t"></div>
+                    </div>
+                    <div class="flex gap-4 mt-2 text-xs font-bold text-center text-gray-600">
+                        <div class="w-1/4">Al día</div>
+                        <div class="w-1/4">30 días</div>
+                        <div class="w-1/4">60 días</div>
+                        <div class="w-1/4">>90 días</div>
+                    </div>
+                </div>
+            </div>
+            <div class="trigger-question mt-8">
+                <i class="fas fa-comment-dots mr-3"></i> ¿Qué acciones inmediatas debemos tomar para evitar el escalamiento de la deuda crítica?
+            </div>
+        </div>
     </div>
 
-    <!-- GLOSSARY SCREEN -->
-    <div id="glossary-screen" class="hidden">
-      <div class="mb-6">
-        <input type="text" id="search" placeholder="Buscar término..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-6 py-4 text-lg focus:outline-none focus:border-amber-500">
-      </div>
-
-      <div class="flex gap-2 mb-6 flex-wrap">
-        <button onclick="filterCategory('all')" class="filter-btn active px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">Todos</button>
-        <button onclick="filterCategory('SCALE')" class="filter-btn px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">SCALE</button>
-        <button onclick="filterCategory('IDEAS')" class="filter-btn px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">IDEAS</button>
-        <button onclick="filterCategory('metodologia')" class="filter-btn px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">Metodología</button>
-        <button onclick="filterCategory('general')" class="filter-btn px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">General</button>
-      </div>
-
-      <div id="glossary-list" class="space-y-4"></div>
+    <!-- SLIDE 4: Mercadería en Tránsito -->
+    <div class="slide" id="slide-4">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag">Negocio</div>
+                <h1 class="slide-title">Mercadería en Tránsito</h1>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col justify-center">
+            <div class="grid grid-cols-12 gap-8">
+                <div class="col-span-7">
+                    <h3 class="text-2xl font-bold text-[#0A2540] mb-6">Hallazgos Principales</h3>
+                    <ul class="executive-list">
+                        <li>Falta de visibilidad en el último tramo logístico.</li>
+                        <li>Discrepancias entre remitos físicos y sistema.</li>
+                        <li>Tiempos muertos identificados en la recepción de sites.</li>
+                    </ul>
+                </div>
+                <div class="col-span-5 bg-gray-50 border-2 border-dashed border-[#0A2540] p-6 rounded-lg flex flex-col justify-center">
+                    <h3 class="text-xl font-bold text-[#0A2540] mb-4"><i class="fas fa-file-invoice-dollar text-[#00D287]"></i> Elevar a A&F</h3>
+                    <ul class="text-gray-600 space-y-2 mb-0">
+                        <li>• Ajuste de conciliación contable.</li>
+                        <li>• Liberación de pagos trabados por tránsitos no cerrados.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="trigger-question mt-12 bg-white !text-[#0A2540] border-2 border-[#0A2540] !border-l-[6px]">
+                <i class="fas fa-gavel text-[#00D287] mr-3"></i> ¿Qué definiciones normativas necesitamos hoy de Administración y Finanzas?
+            </div>
+        </div>
     </div>
-  </div>
 
-  <script>
-    // === DATA ===
-    const questions = [
-      { q: "¿Qué significa PTM?", a: ["Propósito de Transformación Masiva", "Plan Técnico Mensual", "Proyecto de Tecnología Moderna"], correct: 0 },
-      { q: "¿Qué representa el acrónimo SCALE?", a: ["Staff on Demand, Community, Algorithms, Leveraged Assets, Engagement", "Strategy, Culture, Automation, Leadership, Execution"], correct: 0 },
-      { q: "Waze vs Navteq es un ejemplo de:", a: ["Uso de Activos Externos y Crowdsourcing", "Inversión en hardware físico"], correct: 0 },
-      { q: "¿Qué significa el acrónimo IDEAS?", a: ["Interfaces, Dashboards, Experimentation, Autonomy, Social Technologies", "Innovation, Data, Execution, Automation, Scale"], correct: 0 },
-      { q: "El ejemplo de Kaggle demuestra:", a: ["Staff on Demand", "Leveraged Assets"], correct: 0 },
-      { q: "Un PTM debe ser:", a: ["Masivo, Transformador y con Propósito", "Específico y medible en 6 meses"], correct: 0 },
-      { q: "Holacracy es un ejemplo de:", a: ["Autonomía", "Algoritmos"], correct: 0 },
-      { q: "La principal recomendación del libro es:", a: ["Pensar en grande y usar tecnologías exponenciales", "Mantener estructuras jerárquicas tradicionales"], correct: 0 }
-    ];
+    <!-- SLIDE 5: Desvíos Budget -->
+    <div class="slide" id="slide-5">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag">Negocio</div>
+                <h1 class="slide-title">Desvíos Presupuestarios</h1>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col justify-between">
+            <p class="text-gray-500 font-semibold mb-4"><i class="fas fa-info-circle"></i> Base presentación SL. Foco en corrección táctica.</p>
+            
+            <div class="overflow-x-auto rounded-lg shadow mb-6">
+                <table class="min-w-full bg-white">
+                    <thead class="bg-[#0A2540] text-white">
+                        <tr>
+                            <th class="py-3 px-4 text-left font-semibold">Cuenta Desviada</th>
+                            <th class="py-3 px-4 text-left font-semibold">Acción Implementada</th>
+                            <th class="py-3 px-4 text-left font-semibold">Próximo Hito</th>
+                            <th class="py-3 px-4 text-left font-semibold">Responsable</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-700">
+                        <tr class="border-b">
+                            <td class="py-3 px-4 font-bold">Materia Prima (Food)</td>
+                            <td class="py-3 px-4">Ajuste de gramajes ficha técnica</td>
+                            <td class="py-3 px-4">Auditoría en planta (25/05)</td>
+                            <td class="py-3 px-4"><span class="bg-gray-200 px-2 py-1 rounded text-sm font-bold">Operaciones</span></td>
+                        </tr>
+                        <tr class="border-b bg-gray-50">
+                            <td class="py-3 px-4 font-bold">Horas Extras</td>
+                            <td class="py-3 px-4">Nuevo flujo de autorización GO</td>
+                            <td class="py-3 px-4">Reporte quincenal a CDG</td>
+                            <td class="py-3 px-4"><span class="bg-gray-200 px-2 py-1 rounded text-sm font-bold">RRHH / GO</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-bold">Logística interna</td>
+                            <td class="py-3 px-4">Ruteo optimizado</td>
+                            <td class="py-3 px-4">Implementación Zona Sur</td>
+                            <td class="py-3 px-4"><span class="bg-gray-200 px-2 py-1 rounded text-sm font-bold">Logística</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
-    const glossary = [
-      { term: "PTM", cat: "general", def: "Propósito de Transformación Masiva. Una declaración inspiradora y ambiciosa que une a la organización.", example: "Google: 'Organizar la información del mundo'" },
-      { term: "SCALE", cat: "SCALE", def: "Atributos externos: Staff on Demand, Community & Crowd, Algorithms, Leveraged Assets, Engagement.", example: "Waze usó Community & Crowd para los datos de tráfico" },
-      { term: "Staff on Demand", cat: "SCALE", def: "Empleados a demanda. Contratar talento externo según necesidad (Kaggle, Upwork).", example: "Allstate mejoró sus algoritmos gracias a una competencia en Kaggle" },
-      { term: "IDEAS", cat: "IDEAS", def: "Atributos internos: Interfaces, Dashboards, Experimentation, Autonomy, Social Technologies.", example: "OKRs + Experimentación (Lean Startup)" },
-      { term: "Experimentación", cat: "IDEAS", def: "Metodología Lean Startup: fallar rápido, iterar y validar hipótesis.", example: "Apple probó prototipos de tiendas físicas" },
-      { term: "Autonomía", cat: "IDEAS", def: "Equipos autoorganizados con autoridad descentralizada (Holacracy, Valve).", example: "Valve permite a sus empleados elegir proyectos" }
-    ];
+            <div class="trigger-question">
+                <i class="fas fa-search text-[#00D287] mr-3"></i> ¿Estamos atacando las causas raíz o solo gestionando el síntoma?
+            </div>
+        </div>
+    </div>
 
-    // === GAME LOGIC ===
-    let currentQuestion = 0;
-    let score = 0;
-    let timerInterval;
-    let seconds = 0;
+    <!-- SLIDE 6: Productividad -->
+    <div class="slide" id="slide-6">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag">Negocio / Equipo</div>
+                <h1 class="slide-title">Productividad Operativa</h1>
+            </div>
+        </div>
+        <div class="flex-1 grid grid-cols-2 gap-12 items-center">
+            <div>
+                <ul class="executive-list">
+                    <li><strong>Distribución de roles:</strong> Asimetría detectada en cuentas de alto volumen.</li>
+                    <li><strong>Capacidad instalada:</strong> Subutilización en turnos valle.</li>
+                    <li><strong>Sobrecargas:</strong> Foco rojo en mandos medios (supervisores).</li>
+                    <li><strong>Mejora continua:</strong> Estandarización de tareas rutinarias.</li>
+                </ul>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-lg border-t-8 border-[#0A2540] text-center">
+                <i class="fas fa-cogs text-6xl text-[#0A2540] mb-6"></i>
+                <h3 class="text-2xl font-bold mb-4">Diagnóstico de Capacidad</h3>
+                <p class="text-gray-600 mb-6 text-lg">El análisis refleja la necesidad urgente de recalibrar la dotación frente a la caída de volúmenes de producción de los clientes.</p>
+                <div class="w-full bg-gray-200 rounded-full h-4 mb-2">
+                    <div class="bg-[#00D287] h-4 rounded-full" style="width: 65%"></div>
+                </div>
+                <p class="text-sm font-bold text-gray-500 uppercase">Eficiencia actual medida vs Esperada</p>
+            </div>
+        </div>
+        <div class="trigger-question absolute bottom-12 left-24 right-24 w-auto text-center">
+            ¿Tenemos a las personas correctas haciendo las tareas correctas?
+        </div>
+    </div>
 
-    function startTimer() {
-      timerInterval = setInterval(() => {
-        seconds++;
-        const min = Math.floor(seconds / 60).toString().padStart(2, '0');
-        const sec = (seconds % 60).toString().padStart(2, '0');
-        document.getElementById('timer').textContent = `${min}:${sec}`;
-      }, 1000);
-    }
+    <!-- SLIDE 7: Retención -->
+    <div class="slide" id="slide-7">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag">Cliente</div>
+                <h1 class="slide-title">Retención y Cercanía</h1>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-8">
+            <div class="grid grid-cols-4 gap-4 text-center">
+                <div class="bg-blue-50 p-4 rounded border border-blue-100">
+                    <i class="fas fa-signal text-2xl text-[#0A2540] mb-2"></i>
+                    <h4 class="font-bold">Estado</h4>
+                    <p class="text-sm text-gray-600">Alerta temprana activada en 3 rubros</p>
+                </div>
+                <div class="bg-yellow-50 p-4 rounded border border-yellow-100">
+                    <i class="fas fa-star text-2xl text-yellow-600 mb-2"></i>
+                    <h4 class="font-bold">Prioritarios</h4>
+                    <p class="text-sm text-gray-600">Automotrices y Consumo Masivo</p>
+                </div>
+                <div class="bg-red-50 p-4 rounded border border-red-100">
+                    <i class="fas fa-exclamation-triangle text-2xl text-red-600 mb-2"></i>
+                    <h4 class="font-bold">Riesgos</h4>
+                    <p class="text-sm text-gray-600">Presión por pricing e impacto de volumen</p>
+                </div>
+                <div class="bg-green-50 p-4 rounded border border-green-100">
+                    <i class="fas fa-play text-2xl text-green-600 mb-2"></i>
+                    <h4 class="font-bold">En curso</h4>
+                    <p class="text-sm text-gray-600">Calls ejecutivas y QBRs adelantados</p>
+                </div>
+            </div>
+            
+            <div class="key-message mt-8 justify-center text-center">
+                <i class="fas fa-lightbulb text-3xl"></i>
+                <span>La retención comienza <strong>mucho antes</strong> de que aparezca el problema en la mesa.</span>
+            </div>
+        </div>
+    </div>
 
-    function loadQuestion() {
-      const q = questions[currentQuestion];
-      document.getElementById('question-number').textContent = currentQuestion + 1;
-      document.getElementById('question').textContent = q.q;
+    <!-- SLIDE 8: Voice of Customer -->
+    <div class="slide" id="slide-8">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag">Cliente</div>
+                <h1 class="slide-title">Voice of Customer</h1>
+            </div>
+        </div>
+        <div class="flex-1 grid grid-cols-2 gap-12 items-center">
+            <div>
+                <ul class="executive-list">
+                    <li><strong>Resultados Generales:</strong> Cierre de ciclo de encuestas completado.</li>
+                    <li><strong>Tendencias:</strong> Demanda de mayor proactividad y soluciones de autogestión.</li>
+                    <li><strong>Oportunidades:</strong> Ajuste en la velocidad de respuesta frente a desvíos operativos.</li>
+                </ul>
+                <div class="trigger-question mt-8">
+                    ¿Qué nos están diciendo <em>realmente</em> los clientes entre líneas?
+                </div>
+            </div>
+            <div class="flex flex-col items-center justify-center space-y-6">
+                <!-- CSAT Mockup -->
+                <div class="relative w-48 h-48 rounded-full border-8 border-gray-100 flex items-center justify-center shadow-inner">
+                    <svg class="absolute inset-0 w-full h-full transform -rotate-90">
+                        <circle cx="96" cy="96" r="88" stroke="#00D287" stroke-width="16" fill="none" stroke-dasharray="550" stroke-dashoffset="110" class="transition-all duration-1000"></circle>
+                    </svg>
+                    <div class="text-center">
+                        <span class="text-4xl font-extrabold text-[#0A2540]">80%</span>
+                        <span class="block text-sm font-bold text-gray-400">CSAT Score</span>
+                    </div>
+                </div>
+                <div class="w-full bg-white p-4 rounded shadow text-center border-l-4 border-[#0A2540]">
+                    <span class="font-bold text-gray-700">Top Insight:</span> "Esperamos que propongan soluciones antes de que surja la queja."
+                </div>
+            </div>
+        </div>
+    </div>
 
-      const optionsDiv = document.getElementById('options');
-      optionsDiv.innerHTML = '';
+    <!-- SLIDE 9: Cronograma Visitas -->
+    <div class="slide" id="slide-9">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag">Cliente</div>
+                <h1 class="slide-title">Agenda de Relacionamiento</h1>
+            </div>
+            <div class="text-right">
+                <span class="bg-[#0A2540] text-white px-4 py-2 rounded font-bold">Owner: Patricio</span>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col justify-center py-8 px-12">
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="flex justify-between items-center mb-1">
+                        <h3 class="text-xl font-bold text-[#0A2540]">Hospital Británico</h3>
+                        <span class="bg-green-100 text-green-800 text-sm font-bold px-3 py-1 rounded-full">Confirmada</span>
+                    </div>
+                    <p class="text-gray-500 font-bold mb-1">Semana 1 - Junio</p>
+                    <p class="text-gray-700"><strong>Objetivo:</strong> Revisión de calidad de servicio y SLA.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="flex justify-between items-center mb-1">
+                        <h3 class="text-xl font-bold text-[#0A2540]">Clínica Otamendi</h3>
+                        <span class="bg-yellow-100 text-yellow-800 text-sm font-bold px-3 py-1 rounded-full">En agendamiento</span>
+                    </div>
+                    <p class="text-gray-500 font-bold mb-1">Semana 2 - Junio</p>
+                    <p class="text-gray-700"><strong>Objetivo:</strong> Presentación de eficiencias focalizadas.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="flex justify-between items-center mb-1">
+                        <h3 class="text-xl font-bold text-[#0A2540]">Sanatorio Finochietto</h3>
+                        <span class="bg-gray-100 text-gray-800 text-sm font-bold px-3 py-1 rounded-full">A definir</span>
+                    </div>
+                    <p class="text-gray-500 font-bold mb-1">Semana 3 - Junio</p>
+                    <p class="text-gray-700"><strong>Objetivo:</strong> Estrategia de pricing y readecuación de menús.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
-      q.a.forEach((answer, i) => {
-        const btn = document.createElement('button');
-        btn.className = "w-full text-left p-6 rounded-2xl border border-zinc-700 hover:border-amber-500 hover:bg-zinc-900 transition-all text-lg";
-        btn.textContent = answer;
-        btn.onclick = () => selectAnswer(i);
-        optionsDiv.appendChild(btn);
-      });
+    <!-- SLIDE 10: CX -->
+    <div class="slide" id="slide-10">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag">Cliente</div>
+                <h1 class="slide-title">Customer Experience</h1>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col justify-between">
+            <div class="grid grid-cols-2 gap-12 mt-4">
+                <div>
+                    <h3 class="text-2xl font-bold text-[#0A2540] mb-4">Estatus de Implementación</h3>
+                    <ul class="executive-list">
+                        <li><strong>APP CX:</strong> Despliegue en 60% de los sites.</li>
+                        <li><strong>Checklist Operativo:</strong> Unificado y en uso por GOs.</li>
+                        <li><strong>Hallazgos preliminares:</strong> Disparidad de estándares de servicio entre turnos.</li>
+                        <li><strong>Próximos pasos:</strong> Capacitación a supervisores sobre indagación asertiva ("Top Notch").</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                    <h4 class="font-bold text-gray-700 mb-4 border-b pb-2">Checklist Operativo (Muestra)</h4>
+                    <div class="space-y-3">
+                        <label class="flex items-center space-x-3 text-gray-700"><input type="checkbox" checked class="form-checkbox h-5 w-5 text-[#00D287]"><span>Presentación del personal óptima</span></label>
+                        <label class="flex items-center space-x-3 text-gray-700"><input type="checkbox" checked class="form-checkbox h-5 w-5 text-[#00D287]"><span>Tiempos de respuesta dentro del SLA</span></label>
+                        <label class="flex items-center space-x-3 text-red-600 font-bold"><input type="checkbox" class="form-checkbox h-5 w-5 text-red-600"><span>Indagación activa con el comensal</span></label>
+                        <label class="flex items-center space-x-3 text-gray-700"><input type="checkbox" class="form-checkbox h-5 w-5 text-[#00D287]"><span>Registro de incidentes actualizado</span></label>
+                    </div>
+                </div>
+            </div>
+            <div class="key-message">
+                <i class="fas fa-heart text-red-500"></i>
+                <span>La experiencia del cliente no se declara; <strong>se construye en cada interacción operativa.</strong></span>
+            </div>
+        </div>
+    </div>
 
-      document.getElementById('next-btn').classList.add('hidden');
-    }
+    <!-- SLIDE 11: Vajilla -->
+    <div class="slide" id="slide-11">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag">HSEQ / Sustentabilidad</div>
+                <h1 class="slide-title">Plan de Migración de Vajilla</h1>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col justify-center">
+            <h3 class="text-xl font-bold text-center text-gray-600 mb-8 uppercase tracking-wide">Transición de Materiales</h3>
+            
+            <div class="flex justify-between items-center bg-white p-8 rounded-xl shadow-sm border border-gray-200 mb-12">
+                <div class="text-center w-1/3">
+                    <i class="fas fa-glass-water text-4xl text-blue-300 mb-4"></i>
+                    <h4 class="font-bold text-xl text-[#0A2540]">Vidrio / Cerámica</h4>
+                    <p class="text-sm text-gray-500 mt-2">Alto costo de reposición</p>
+                </div>
+                <i class="fas fa-arrow-right text-3xl text-gray-300"></i>
+                <div class="text-center w-1/3">
+                    <i class="fas fa-utensils text-4xl text-[#00D287] mb-4"></i>
+                    <h4 class="font-bold text-xl text-[#0A2540]">Melamina</h4>
+                    <p class="text-sm text-gray-500 mt-2">Estándar objetivo</p>
+                </div>
+                <i class="fas fa-arrow-right text-3xl text-gray-300"></i>
+                <div class="text-center w-1/3">
+                    <i class="fas fa-recycle text-4xl text-green-600 mb-4"></i>
+                    <h4 class="font-bold text-xl text-[#0A2540]">Plástico Reutilizable</h4>
+                    <p class="text-sm text-gray-500 mt-2">Sectores específicos</p>
+                </div>
+            </div>
 
-    function selectAnswer(selected) {
-      const correct = questions[currentQuestion].correct;
-      if (selected === correct) score++;
+            <div class="grid grid-cols-3 gap-6">
+                <div class="bg-[#0A2540] text-white p-6 rounded text-center">
+                    <h4 class="font-bold mb-2">¿Cuántas cuentas impacta?</h4>
+                    <p class="text-sm text-gray-300">Requiere relevamiento urgente por GO.</p>
+                </div>
+                <div class="bg-[#0A2540] text-white p-6 rounded text-center">
+                    <h4 class="font-bold mb-2">¿Costo estimado?</h4>
+                    <p class="text-sm text-gray-300">Pendiente cruce con Compras.</p>
+                </div>
+                <div class="bg-[#0A2540] text-white p-6 rounded text-center">
+                    <h4 class="font-bold mb-2">¿Prioridades?</h4>
+                    <p class="text-sm text-gray-300">Definir cronograma por criticidad.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
-      document.querySelectorAll('#options button').forEach((btn, i) => {
-        if (i === correct) btn.classList.add('border-green-500', 'bg-green-950');
-        else if (i === selected) btn.classList.add('border-red-500', 'bg-red-950');
-        btn.onclick = null;
-      });
+    <!-- SLIDE 12: Burning Issues -->
+    <div class="slide" id="slide-12">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag text-red-500">Urgente</div>
+                <h1 class="slide-title text-red-600">Burning Issues</h1>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-6">
+            <!-- Traffic Light Design -->
+            <div class="flex items-center gap-6 bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <div class="w-16 h-16 rounded-full bg-red-500 flex-shrink-0 flex items-center justify-center text-white shadow-inner"><i class="fas fa-times text-2xl"></i></div>
+                <div>
+                    <h3 class="text-xl font-bold text-[#0A2540]">Riesgos Críticos (Sin avance)</h3>
+                    <p class="text-gray-600">Reestructuración de turnos en cuentas industriales automotrices frenada por delegados.</p>
+                </div>
+            </div>
 
-      document.getElementById('next-btn').classList.remove('hidden');
-    }
+            <div class="flex items-center gap-6 bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <div class="w-16 h-16 rounded-full bg-yellow-400 flex-shrink-0 flex items-center justify-center text-white shadow-inner"><i class="fas fa-exclamation text-2xl"></i></div>
+                <div>
+                    <h3 class="text-xl font-bold text-[#0A2540]">En proceso (Requiere decisión)</h3>
+                    <p class="text-gray-600">Caída de volumen en Consumo Masivo. Se requiere aprobación para activar cláusulas gatillo de precio.</p>
+                </div>
+            </div>
 
-    function nextQuestion() {
-      currentQuestion++;
-      if (currentQuestion < questions.length) {
-        loadQuestion();
-      } else {
-        endGame();
-      }
-    }
+            <div class="flex items-center gap-6 bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <div class="w-16 h-16 rounded-full bg-green-500 flex-shrink-0 flex items-center justify-center text-white shadow-inner"><i class="fas fa-check text-2xl"></i></div>
+                <div>
+                    <h3 class="text-xl font-bold text-[#0A2540]">Resueltos o Mitigados</h3>
+                    <p class="text-gray-600">Prototipo de carga (Operación Verde) aprobado e implementado.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    function prevQuestion() {
-      if (currentQuestion > 0) {
-        currentQuestion--;
-        loadQuestion();
-      }
-    }
+    <!-- SLIDE 13: Burning Issues Retencion -->
+    <div class="slide" id="slide-13">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag text-red-500">Urgente / Cliente</div>
+                <h1 class="slide-title">Retención de Contratos</h1>
+            </div>
+        </div>
+        <div class="flex-1 flex gap-8">
+            <div class="w-1/3 flex flex-col justify-center">
+                <ul class="executive-list">
+                    <li><strong>Casos Críticos:</strong> Contratos en zona de riesgo de no renovación.</li>
+                    <li><strong>Acción:</strong> Elaborar propuestas de retención agresivas.</li>
+                    <li><strong>Input necesario:</strong> Nuevas imágenes, expectativas ajustadas, información de mercado.</li>
+                </ul>
+            </div>
+            <div class="w-2/3 h-full flex flex-col">
+                <h4 class="font-bold text-center text-gray-500 mb-2 uppercase text-sm">Matriz Riesgo de Fuga vs Impacto Financiero</h4>
+                <div class="flex-1 relative">
+                    <!-- Y Axis -->
+                    <div class="absolute left-0 top-0 bottom-0 w-8 flex items-center justify-center -rotate-90 origin-center text-xs font-bold text-gray-500">IMPACTO EN NEGOCIO</div>
+                    <!-- X Axis -->
+                    <div class="absolute bottom-[-20px] left-8 right-0 text-center text-xs font-bold text-gray-500">PROBABILIDAD DE FUGA</div>
+                    
+                    <div class="ml-8 h-full matrix-grid">
+                        <!-- Top Left: High Impact, Low Risk -->
+                        <div class="matrix-cell">
+                            <span class="bg-gray-800 text-white px-3 py-1 rounded text-sm mb-2">Automotrices (Varias)</span>
+                            <span class="text-xs text-gray-500">Monitoreo</span>
+                        </div>
+                        <!-- Top Right: High Impact, High Risk (CRITICAL) -->
+                        <div class="matrix-cell bg-red-50 border border-red-200">
+                            <i class="fas fa-radiation text-red-400 text-3xl mb-2"></i>
+                            <span class="font-bold text-red-800 mb-1">Cliente Industrial A</span>
+                            <span class="font-bold text-red-800">Cliente Masivo B</span>
+                            <span class="text-xs text-red-600 mt-2 font-bold">Foco Inmediato</span>
+                        </div>
+                        <!-- Bottom Left: Low Impact, Low Risk -->
+                        <div class="matrix-cell">
+                            <span class="text-xs text-gray-400">Operación Normal</span>
+                        </div>
+                        <!-- Bottom Right: Low Impact, High Risk -->
+                        <div class="matrix-cell bg-orange-50">
+                            <span class="bg-orange-200 text-orange-800 px-3 py-1 rounded text-sm mb-2">Cliente Retail C</span>
+                            <span class="text-xs text-orange-600">Plan de Acción Regular</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    function endGame() {
-      clearInterval(timerInterval);
-      document.getElementById('game-screen').classList.add('hidden');
-      document.getElementById('result-screen').classList.remove('hidden');
+    <!-- SLIDE 14: Aperturas -->
+    <div class="slide" id="slide-14">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag">Aperturas</div>
+                <h1 class="slide-title">Nuevos Negocios</h1>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-12">
+            
+            <!-- Renault -->
+            <div class="bg-white p-6 rounded-lg shadow border-l-8 border-yellow-400">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-black text-[#0A2540]">RENAULT (Córdoba / Oro)</h2>
+                    <span class="px-4 py-1 bg-yellow-100 text-yellow-800 font-bold rounded">En Progreso</span>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <p class="text-sm text-gray-500 font-bold uppercase">Hitos</p>
+                        <p class="text-gray-700">Contratación de personal operativo en zona.</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 font-bold uppercase">Riesgos</p>
+                        <p class="text-gray-700">Tiempos de habilitaciones locales.</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 font-bold uppercase">Responsable</p>
+                        <p class="text-[#0A2540] font-bold">Gerencia Operativa Regional</p>
+                    </div>
+                </div>
+            </div>
 
-      document.getElementById('score').textContent = `${score}/${questions.length}`;
-      document.getElementById('time').textContent = `Tiempo: ${document.getElementById('timer').textContent}`;
+            <!-- Anchorena -->
+            <div class="bg-white p-6 rounded-lg shadow border-l-8 border-[#00D287]">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-black text-[#0A2540]">ANCHORENA</h2>
+                    <span class="px-4 py-1 bg-green-100 text-green-800 font-bold rounded">On Track</span>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <p class="text-sm text-gray-500 font-bold uppercase">Hitos</p>
+                        <p class="text-gray-700">Reunión de avance con Mantenimiento y Obras.</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 font-bold uppercase">Riesgos</p>
+                        <p class="text-gray-700">Suministro de equipamiento pesado.</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 font-bold uppercase">Responsable</p>
+                        <p class="text-[#0A2540] font-bold">Assalone / G.O.</p>
+                    </div>
+                </div>
+            </div>
 
-      const message = document.getElementById('message');
-      if (score >= 7) message.textContent = "¡Eres un verdadero ExO Leader! 🚀";
-      else if (score >= 5) message.textContent = "¡Buen trabajo! Sigue profundizando.";
-      else message.textContent = "¡Sigue estudiando el libro! El futuro es exponencial.";
-    }
+        </div>
+    </div>
 
-    function restartGame() {
-      currentQuestion = 0;
-      score = 0;
-      seconds = 0;
-      document.getElementById('game-screen').classList.remove('hidden');
-      document.getElementById('result-screen').classList.add('hidden');
-      startTimer();
-      loadQuestion();
-    }
+    <!-- SLIDE 15: RRHH -->
+    <div class="slide" id="slide-15">
+        <div class="slide-header">
+            <div>
+                <div class="section-tag">Equipo</div>
+                <h1 class="slide-title">People & Productivity</h1>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col justify-between">
+            <div class="grid grid-cols-3 gap-6 mt-4">
+                <div class="bg-blue-50 border border-blue-200 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-[#0A2540] mb-3">Reestructuraciones</h3>
+                    <p class="text-gray-600">Análisis de Headcount pendiente de definiciones finales. Impacto directo en Budget.</p>
+                </div>
+                <div class="bg-blue-50 border border-blue-200 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-[#0A2540] mb-3">Oportunidades</h3>
+                    <p class="text-gray-600">Reducción de ausentismo y control estricto de horas extras no autorizadas por cliente.</p>
+                </div>
+                <div class="bg-blue-50 border border-blue-200 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-[#0A2540] mb-3">Impacto Esperado</h3>
+                    <p class="text-gray-600">Recuperación de márgenes operativos (Pricing vs Costo Laboral).</p>
+                </div>
+            </div>
+            
+            <div class="trigger-question mt-8 text-center bg-[#0A2540] text-white border-none">
+                ¿Cómo aseguramos la productividad de la nómina <strong>sin deteriorar</strong> la experiencia del cliente?
+            </div>
+        </div>
+    </div>
 
-    // === GLOSSARY ===
-    function renderGlossary(filtered) {
-      const container = document.getElementById('glossary-list');
-      container.innerHTML = '';
+    <!-- SLIDE 16: Cierre -->
+    <div class="slide" id="slide-16">
+        <div class="flex-1 flex flex-col justify-center">
+            <div class="text-center mb-10">
+                <div class="logo-placeholder text-3xl mb-4">GRUPO<span style="color: var(--corp-green)">L</span></div>
+                <h1 class="text-4xl font-extrabold text-[#0A2540] uppercase tracking-wider border-b-4 border-[#00D287] inline-block pb-2">Mensajes Clave y Cierre</h1>
+            </div>
+            
+            <div class="bg-white p-10 rounded-2xl shadow-xl max-w-4xl mx-auto w-full border-t-8 border-[#0A2540]">
+                <ul class="space-y-6">
+                    <li class="flex items-start">
+                        <span class="bg-[#0A2540] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0 mt-1">1</span>
+                        <div>
+                            <h4 class="font-bold text-xl text-gray-800">Riesgos Principales</h4>
+                            <p class="text-gray-600">Caída de volúmenes y presión inflacionaria sobre pricing/budget.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="bg-[#0A2540] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0 mt-1">2</span>
+                        <div>
+                            <h4 class="font-bold text-xl text-gray-800">Prioridades de la Semana</h4>
+                            <p class="text-gray-600">Contención de retención en clientes top y ajuste de matriz de horas extras.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="bg-[#0A2540] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0 mt-1">3</span>
+                        <div>
+                            <h4 class="font-bold text-xl text-gray-800">Decisiones Requeridas</h4>
+                            <p class="text-gray-600">Definiciones de A&F sobre mercadería y luz verde para reestructuraciones operativas.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="bg-[#0A2540] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0 mt-1">4</span>
+                        <div>
+                            <h4 class="font-bold text-xl text-gray-800">Próximos Hitos</h4>
+                            <p class="text-gray-600">Apertura Renault/Anchorena y cierre de ciclo encuestas CX.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="bg-[#00D287] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0 mt-1"><i class="fas fa-users"></i></span>
+                        <div>
+                            <h4 class="font-bold text-xl text-gray-800">Responsabilidad Transversal</h4>
+                            <p class="text-gray-600">Todos somos dueños de la retención y la eficiencia operativa.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
 
-      filtered.forEach(item => {
-        const div = document.createElement('div');
-        div.className = "bg-zinc-900 border border-zinc-700 rounded-2xl p-6 hover:border-amber-500 transition-all cursor-pointer";
-        div.innerHTML = `
-          <div class="flex justify-between">
-            <span class="text-2xl font-bold text-amber-400">${item.term}</span>
-            <span class="text-xs uppercase tracking-widest bg-zinc-800 px-3 py-1 rounded-full">${item.cat}</span>
-          </div>
-          <p class="mt-4 text-zinc-300">${item.def}</p>
-          <p class="mt-3 text-amber-300 text-sm italic">"${item.example}"</p>
-        `;
-        container.appendChild(div);
-      });
-    }
+    <!-- UI Controls -->
+    <div class="slide-counter" id="slide-counter">1 / 16</div>
+    <div class="controls">
+        <button class="nav-btn" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+        <button class="nav-btn" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+    </div>
 
-    function filterCategory(cat) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active', 'bg-amber-500', 'text-black'));
-      event.target.classList.add('active', 'bg-amber-500', 'text-black');
+    <script>
+        // Set actual date
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('es-AR', dateOptions);
 
-      const filtered = cat === 'all' ? glossary : glossary.filter(g => g.cat === cat);
-      renderGlossary(filtered);
-    }
+        // Slide navigation logic
+        let currentSlide = 1;
+        const totalSlides = 16;
 
-    function goToGlossary() {
-      document.getElementById('result-screen').classList.add('hidden');
-      document.getElementById('glossary-screen').classList.remove('hidden');
-      renderGlossary(glossary);
-    }
+        function updateSlide() {
+            document.querySelectorAll('.slide').forEach((slide, index) => {
+                if (index + 1 === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            document.getElementById('slide-counter').textContent = `${currentSlide} / ${totalSlides}`;
+        }
 
-    // Search
-    document.getElementById('search').addEventListener('input', (e) => {
-      const term = e.target.value.toLowerCase();
-      const filtered = glossary.filter(g => 
-        g.term.toLowerCase().includes(term) || 
-        g.def.toLowerCase().includes(term)
-      );
-      renderGlossary(filtered);
-    });
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
 
-    // Start the app
-    window.onload = () => {
-      startTimer();
-      loadQuestion();
-    };
-  </script>
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    </script>
 </body>
 </html>
+```eof
+
+### Resumen de la Intervención y Sugerencias
+*   **Formato Web-App:** He condensado toda la presentación en un único archivo HTML. Esto te permite presentar directamente desde el navegador con un aspecto interactivo, limpio y profesional. (Puedes guardarlo como `.html` y abrirlo con Chrome o Edge).
+*   **Traducción Visual:** Hemos pasado de una lectura secuencial pesada a *timelines* (Cronograma de Visitas), *matrices de riesgo* (Retención) y maquetas de *dashboards* (Ageing y Productividad), reduciendo los bloques de texto a un máximo de 4-5 bullets contundentes por slide.
+*   **Enfoque Directivo:** Incorporé las "preguntas disparadoras" y "mensajes clave" con alto contraste visual (Cajas verdes/azules) para obligar a la audiencia a detenerse y tomar decisiones, no solo escuchar un estatus.
+
+¿Te gustaría que ajustemos el código de algún "Dashboard" para que los números reflejen valores exactos de tu operación actual, o avanzamos con esta maqueta base?
